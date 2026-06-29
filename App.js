@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, View, Button, Vibration, Alert, ActivityIndicator, SafeAreaView } from 'react-native';
+import { StyleSheet, Text, View, Button, Vibration, Alert, ActivityIndicator, SafeAreaView, useColorScheme } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Crypto from 'expo-crypto';
 import Echo from 'laravel-echo';
-import Pusher from 'pusher-js';
+import Pusher from 'pusher-js/react-native';
 
-window.Pusher = Pusher;
+global.Pusher = Pusher;
 
 const API_URL = process.env.EXPO_PUBLIC_API_URL;
 
@@ -16,6 +16,12 @@ export default function App() {
   const [blueCount, setBlueCount] = useState(0);
   const [onlineUsers, setOnlineUsers] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
+
+  const colorScheme = useColorScheme();
+  const isDarkMode = colorScheme === 'dark';
+
+  const bgColor = isDarkMode ? '#121212' : '#FFFFFF';
+  const textColor = isDarkMode ? '#FFFFFF' : '#000000';
 
   useEffect(() => {
     const initializeUser = async () => {
@@ -104,30 +110,30 @@ export default function App() {
 
   if (isLoading) {
     return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" />
-        <Text>Cargando...</Text>
+      <View style={[styles.center, { backgroundColor: bgColor }]}>
+        <ActivityIndicator size="large" color={isDarkMode ? '#FFF' : '#000'} />
+        <Text style={{ color: textColor }}>Cargando...</Text>
       </View>
     );
   }
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={[styles.container, { backgroundColor: bgColor }]}>
 
       <View style={styles.section}>
-        <Text>Usuarios Online: {onlineUsers}</Text>
-        <Text>Tu voto actual: {myVote ? (myVote === 'red' ? 'Rojo' : 'Azul') : 'Ninguno'}</Text>
+        <Text style={{ color: textColor }}>Usuarios Online: {onlineUsers}</Text>
+        <Text style={{ color: textColor }}>Tu voto actual: {myVote ? (myVote === 'red' ? 'Rojo' : 'Azul') : 'Ninguno'}</Text>
       </View>
 
       <View style={styles.section}>
-        <Text>Votos Rojo: {redCount}</Text>
-        <Text>Votos Azul: {blueCount}</Text>
+        <Text style={{ color: textColor, fontSize: 18, fontWeight: 'bold' }}>Votos Rojo: {redCount}</Text>
+        <Text style={{ color: textColor, fontSize: 18, fontWeight: 'bold' }}>Votos Azul: {blueCount}</Text>
       </View>
 
       <View style={styles.section}>
-        <Button title="Votar ROJO" onPress={() => castVote('red')} />
+        <Button title="Votar ROJO" color="#D32F2F" onPress={() => castVote('red')} />
         <View style={{ height: 20 }} />
-        <Button title="Votar AZUL" onPress={() => castVote('blue')} />
+        <Button title="Votar AZUL" color="#1976D2" onPress={() => castVote('blue')} />
       </View>
 
     </SafeAreaView>

@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "livevote-react-native",
+    "name": "Livevote React Native",
     "slug": "livevote-react-native",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -16,6 +16,7 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "me.josevasquez.livevote",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
@@ -24,6 +25,11 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "d20aceed-5513-4c2d-8042-cae69d970176"
+      }
     }
   }
 }
